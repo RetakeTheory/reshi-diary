@@ -80,9 +80,10 @@ async function refresh(method = "GET") {
     const header = heading(); header.append(retry); panel.replaceChildren(header);
   }
 }
+let homeReady = false;
 function mount() {
   const home = document.querySelector(".hero-copy");
-  if (home && !home.querySelector(".open-redbook")) {
+  if (homeReady && home && !home.querySelector(".open-redbook")) {
     const a = link("红课题本", "");
     a.className = "open-redbook";
     home.querySelector(".primary")?.after(a);
@@ -99,6 +100,10 @@ function mount() {
 }
 function returning() { if (document.hidden) clear(); else if (panel) refresh(); }
 if (location.hostname === "rettheory.top") {
+  // Leave the server-rendered tree intact while the router hydrates the page.
+  const ready = () => setTimeout(() => { homeReady = true; mount(); }, 450);
+  if (document.readyState === "complete") ready();
+  else window.addEventListener("load", ready, {once:true});
   mount();
   new MutationObserver(mount).observe(document.body,{childList:true,subtree:true});
   document.addEventListener("visibilitychange",returning);
