@@ -5,6 +5,7 @@ import { oneBotTokenHash } from "../lib/onebot-cloudflare";
 import { OneBotSession } from "./onebot-session";
 import { DhuCourseSession } from "./dhu-course-session";
 import { ensureDatabaseSchema } from "../db/runtime";
+import { coursebookApi } from "../lib/coursebook-sync";
 
 export { OneBotSession };
 export { DhuCourseSession };
@@ -106,6 +107,9 @@ const worker = {
   async fetch(request: Request, env: Cloudflare.Env | undefined, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     let routedRequest = request;
+    if (env && url.pathname.startsWith("/api/account/coursebook")) {
+      return coursebookApi(request, env, next => worker.fetch(next, env, ctx));
+    }
 
     if (url.hostname === "admin.rettheory.top") {
       if (url.pathname === "/") url.pathname = "/admin/pages";

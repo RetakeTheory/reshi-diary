@@ -1,0 +1,110 @@
+/* Reader pages inherit the diary's custom accent and night theme. */
+:root{--reader-ink:color-mix(in srgb,var(--accent) 66%,#21163d);--reader-paper:color-mix(in srgb,var(--bg-2) 45%,white)}
+html[data-theme=dark]{--reader-ink:color-mix(in srgb,var(--accent) 52%,white);--reader-paper:#1a1d31}
+body:has(.hero-copy) .site-mascot{display:none}
+.site-nav.nav{height:76px}
+.site-nav .brand{font-size:16px}
+.site-nav .nav-links{font-size:14px;gap:clamp(20px,2.45vw,36px)}
+.site-nav .nav-links>a,.site-nav .nav-directory>a{display:inline-flex;align-items:center;min-height:42px;color:var(--text)}
+.site-nav .nav-links a:hover,.site-nav .nav-links a[aria-current=page]{color:var(--reader-ink)}
+.site-nav .admin-link,.site-nav .mobile-menu-trigger{font-size:14px;color:var(--reader-ink);min-height:42px;box-shadow:none}
+.site-nav .nav-directory>a:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+:where(.site-nav,.account-shell,.hero,.archive-portal,.user-auth-shell) :is(a,button,input,select):focus-visible{outline:3px solid var(--reader-ink);outline-offset:4px}
+.hero.shell{min-height:0;grid-template-columns:1fr 1fr;gap:4%;padding-block:clamp(55px,7vw,100px) clamp(54px,6vw,88px)}
+.hero .hero-copy{position:relative;min-width:0;padding-left:1.2%}
+.hero .hero-copy h1{font-size:clamp(56px,6.15vw,86px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.hero .hero-copy h1 span{color:var(--reader-ink);background:none;-webkit-text-fill-color:currentColor}
+.hero .hero-copy .kicker{position:absolute;top:100%;left:1.2%;margin:18px 0 0;font-size:12px;color:var(--muted);letter-spacing:.01em}
+.hero .hero-copy .kicker i{box-shadow:none}
+.hero .hero-copy .intro{margin:22px 0 28px;font-size:clamp(15px,1.24vw,17px);line-height:1.8;text-wrap:balance;color:color-mix(in srgb,var(--muted) 77%,var(--text));max-width:31em}
+.hero-copy>.primary,.hero-copy>.open-redbook,.archive-portal>.primary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-size:15px;line-height:1.35;border-radius:12px;padding:11px 20px;color:var(--reader-ink);vertical-align:middle}
+.hero-copy>.primary{color:var(--reader-paper);background:var(--reader-ink);border:1px solid transparent}
+.hero-copy>.primary:hover{background:color-mix(in srgb,var(--reader-ink) 85%,var(--text))}
+.hero-copy>.open-redbook{font-weight:600;margin-left:10px;border:1px solid color-mix(in srgb,var(--reader-ink) 25%,transparent)}
+.hero-copy>.open-redbook:hover{background:var(--glass-strong)}
+/* A ruled leaf and fabric bookmark carry the author's original diary copy. */
+.hero .hero-scene{height:clamp(370px,35vw,475px);isolation:isolate;perspective:none;align-items:center;justify-items:start;overflow:visible}
+.hero-scene .glass-chip,.hero-scene .aura{display:none}
+.hero .hero-scene .glass-diary{
+  box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;
+  width:85%;min-height:0;height:86%;border:1px solid var(--line);border-radius:9px 24px 24px 9px;
+  padding:20px 23% 22px 8%;backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:linear-gradient(90deg,transparent 16px,var(--line) 17px,transparent 18px),
+    repeating-linear-gradient(0deg,transparent 0 30px,rgba(var(--accent-rgb),.075) 30px 31px),var(--reader-paper);
+  box-shadow:0 5px 0 var(--reader-paper),0 6px 0 var(--line),0 21px 46px rgba(51,41,97,.12);
+  transform:rotate(-3deg);animation:none
+}
+.hero-scene .glass-diary::after{content:"";position:absolute;right:22%;top:-1px;width:24px;height:52px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+.hero .hero-scene::after{content:"";position:absolute;z-index:3;right:-5%;bottom:-2%;height:94%;width:55%;background:url('/site-mascot.png') center bottom/contain no-repeat;pointer-events:none}
+.hero .diary-top{margin-bottom:14px;color:var(--reader-ink)}
+.hero .diary-top>span{font-size:12px;letter-spacing:.11em}
+.hero .diary-top i,.hero .diary-code>span,.hero .diary-foot b{display:none}
+.hero .diary-code{display:block;margin:0;font-size:clamp(13px,1.1vw,15px);line-height:1.5;color:var(--muted)}
+.hero .glass-diary h2{margin:16px 0;max-width:8em;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.03em;line-height:1.5}
+.hero .diary-foot{padding-top:16px;border:0;color:var(--reader-ink);font-size:13px}
+.archive-portal.shell{margin-block:32px 52px;padding:clamp(24px,3.2vw,42px);border-radius:22px;border:1px solid var(--line);box-shadow:none;background:var(--glass)}
+.archive-portal.shell h2{font-size:clamp(30px,3.1vw,42px);letter-spacing:-.03em;line-height:1.25}
+.archive-portal.shell>div>span,.about .about-text{font-size:16px;line-height:1.9;color:color-mix(in srgb,var(--muted) 75%,var(--text))}
+.about.shell{padding-block:55px 80px}
+.account-shell.shell{padding-block:48px 90px}
+.account-shell .reader-profile-head{align-items:center;padding-bottom:24px}
+.account-shell .reader-profile-head h1{font-size:clamp(28px,3.8vw,48px);letter-spacing:-.03em;line-height:1.22;overflow-wrap:anywhere}
+.account-shell :is(.level-card,.daily-tasks,.account-passkeys,.account-qq,.ticket-center,.account-profile-settings,.account-login-required),.user-auth-shell .user-auth-card{box-shadow:none;border:1px solid var(--line);border-radius:20px;background:var(--glass-strong)}
+.account-shell button,.user-auth-shell button{min-height:40px}
+.reader-coursebook:not(:empty){margin-block:24px;padding:22px 28px 8px;border:1px solid var(--line);border-radius:20px;background:var(--reader-paper);color:var(--text);font-variant-numeric:tabular-nums}
+.reader-coursebook header{display:flex;align-items:center;gap:14px;padding-bottom:12px;flex-wrap:wrap}
+.reader-coursebook h2{font-size:21px;line-height:1.4;margin:0}
+.reader-coursebook header>span{color:var(--muted);font-size:13px}
+.reader-coursebook :is(a,button){display:inline-flex;align-items:center;color:var(--reader-ink);font-size:14px;font-weight:600;border:0;background:none;padding:0;min-height:42px;cursor:pointer;justify-self:end}
+.reader-coursebook header :is(a,button){margin-left:auto}
+.reader-coursebook :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.reader-coursebook button:disabled{opacity:.55}
+.reader-course{display:grid;align-items:center;gap:18px;grid-template-columns:5.5em minmax(80px,1fr) 6em 6em 6em 6em;min-height:62px;font-size:15px;border-top:1px solid var(--line)}
+.reader-course strong{font-size:16px;min-width:3em}
+.account-shell .reader-profile-head button{font-size:14px;min-height:44px}
+.archive-portal.shell>div>p,.account-shell .reader-profile p{color:var(--reader-ink);font-size:12px}
+.reader-course progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:6px;color:var(--reader-ink);background:var(--soft)}
+.reader-course progress::-webkit-progress-bar{border-radius:6px;background:var(--soft)}
+.reader-course progress::-webkit-progress-value{border-radius:6px;background:var(--reader-ink)}
+.reader-course progress::-moz-progress-bar{border-radius:6px;background:var(--reader-ink)}
+@media(min-width:801px) and (max-width:1020px){
+  .site-nav .nav-links{gap:16px;font-size:13px}
+  .site-nav .brand{font-size:14px}
+  .hero .hero-copy h1{font-size:5.7vw}
+}
+@media(max-width:800px){
+  .site-nav.nav{height:68px}
+  .site-nav .nav-links{display:none}
+  .site-nav .mobile-site-menu a{font-size:16px;min-height:46px}
+  .hero.shell{display:grid;grid-template-columns:minmax(0,1fr);padding:36px 4px 18px;gap:52px}
+  .hero .hero-copy{padding:0}
+  .hero .hero-copy h1{font-size:clamp(42px,12.5vw,68px);line-height:1.12}
+  .hero .hero-copy .intro{font-size:15px;margin:18px 0 20px;line-height:1.78;text-wrap:pretty}
+  .hero .hero-copy .kicker{left:0;margin-top:13px}
+  .hero-copy>.primary,.hero-copy>.open-redbook{padding-inline:14px;font-size:14px}
+  .hero .hero-scene{width:min(100%,480px);height:clamp(290px,76vw,365px);margin:auto;transform:none}
+  .hero .hero-scene .glass-diary{height:88%;padding-left:9%}
+  .hero .hero-scene::after{right:-3.5%}
+  .hero .diary-top{margin-bottom:4px}
+  .hero .glass-diary h2{margin:5px 0}
+  .hero .diary-foot{padding-top:2px;font-size:12px}
+  .archive-portal.shell{margin:18px auto 38px;padding:24px 22px}
+  .account-shell.shell{padding-block:28px 60px}
+  .account-shell .reader-profile-head{align-items:flex-start}
+  .reader-coursebook:not(:empty){padding:16px 16px 4px}
+  .reader-coursebook header{gap:8px;padding-bottom:8px}
+  .reader-coursebook h2{font-size:18px}
+  .reader-coursebook header>span{font-size:12px}
+  .reader-course{grid-template-columns:4.8em 1fr auto;gap:3px 12px;padding:10px 0 13px;font-size:13px}
+  .reader-course strong{grid-column:1;grid-row:1}
+  .reader-course progress{grid-column:1/-1;grid-row:3;margin-top:8px;height:5px}
+  .reader-course span:first-of-type{grid-column:2;grid-row:1}
+  .reader-course>a{grid-column:3;grid-row:1/3}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-scene .glass-diary{transition:transform .55s cubic-bezier(.19,1,.22,1),box-shadow .55s ease}
+  .hero .hero-scene:hover .glass-diary{transform:rotate(-1.5deg) translateY(-4px)}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.hero,.site-nav,.account-shell) *{animation:none!important;transition:none!important}
+}
