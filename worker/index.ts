@@ -8,6 +8,7 @@ import { ensureDatabaseSchema } from "../db/runtime";
 
 export { OneBotSession };
 export { DhuCourseSession };
+export { CoursebookMailer } from "./coursebook-mailer";
 
 interface ExecutionContext {
   waitUntil(promise: Promise<unknown>): void;

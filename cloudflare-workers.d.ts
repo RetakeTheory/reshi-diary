@@ -59,6 +59,7 @@ declare namespace Cloudflare {
     };
     AWS_SESSION_TOKEN?: string;
     RESEND_FROM?: string;
+    COURSEBOOK_MAIL_TOKEN?: string;
     ADMIN_EMAIL?: string;
     GITHUB_REPOSITORY?: string;
     RUST_BACKEND_ORIGIN?: string;
@@ -69,6 +70,9 @@ declare namespace Cloudflare {
 
 declare module "cloudflare:workers" {
   export const env: Cloudflare.Env;
+  export abstract class WorkerEntrypoint<WorkerEnv = Cloudflare.Env> {
+    protected readonly env: WorkerEnv;
+  }
   export abstract class DurableObject<WorkerEnv = Cloudflare.Env> {
     protected readonly ctx: DurableObjectState;
     protected readonly env: WorkerEnv;
